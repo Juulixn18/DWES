@@ -42,7 +42,7 @@ public class Controlador {
 		return "pagina";
 	}
 
-	@GetMapping("/pagina2")
+	@GetMapping("/pagina")
 	public String pagina2(HttpSession session, Model model) {
 		String usuario = (String) session.getAttribute("usuarioLogueado");
 
