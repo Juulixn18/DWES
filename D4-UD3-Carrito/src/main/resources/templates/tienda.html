@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>D4-UD3</title>
+</head>
+<body>
+<h1>Carrito de la compra</h1>
+
+<p th:text="${error}"></p>
+<form method="post" th:action="@{/}">
+	
+	<table>
+		<tr th:each="producto : ${productos}">
+			<td th:text="${producto}" />
+			<td><input type="number" th:name="${producto}"  th:value="${carrito.get(producto)}"/></td>
+		</tr>	
+	</table>
+	
+	<input type="submit" name="submit" value="Actualizar carrito"/>
+	<input th:formaction="@{/compra}"  name="compra" type="submit" value="finalizar compra"/>
+</form>
+</body>
+</html>
