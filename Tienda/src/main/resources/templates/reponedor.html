@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Reponedor</title>
+</head>
+<body>
+
+	<h1>Zona de Reponedor</h1>
+	<p><a th:href="@{/}">Volver a la tienda</a></p>
+
+	<p th:if="${mensaje}" th:text="${mensaje}" style="color: green;"></p>
+
+	<form th:action="@{/reponedor}" method="post">
+		<table border="1" cellpadding="6">
+			<tr>
+				<th>Producto</th>
+				<th>Stock actual</th>
+				<th>Nuevo stock</th>
+			</tr>
+			<tr th:each="prod : ${stock}">
+				<td th:text="${prod.key}"></td>
+				<td th:text="${prod.value}"></td>
+				<td>
+					<input type="number" min="0"
+						th:name="'stock_' + ${prod.key}"
+						th:value="${prod.value}">
+				</td>
+			</tr>
+		</table>
+		<br>
+		<button type="submit">Actualizar stock</button>
+	</form>
+
+</body>
+</html>

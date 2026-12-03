@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Compra realizada</title>
+</head>
+<body>
+
+	<h1>Compra realizada correctamente</h1>
+	<p>Resumen de tu pedido:</p>
+
+	<ul>
+		<li th:each="item : ${compra}">
+			<span th:text="${item.key}"></span> -
+			<span th:text="${item.value}"></span> uds.
+			(<span th:text="${item.value * precios[item.key]}"></span> €)
+		</li>
+	</ul>
+
+	<p><strong>Total pagado: <span th:text="${total} + ' €'"></span></strong></p>
+
+	<p><a th:href="@{/}">Volver a la tienda</a></p>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Tienda Informatica</title>
+</head>
+<body>
+
+	<h1>Tienda de Informatica</h1>
+	<p><a th:href="@{/reponedor}">Acceso reponedor</a></p>
+
+	<div th:if="${!avisos.isEmpty()}" style="color: red;">
+		<p th:each="aviso : ${avisos}" th:text="${aviso}"></p>
+	</div>
+
+	<div th:if="${stock.isEmpty()}">
+		<p>No hay productos. Pulsa <a th:href="@{/inicializa}">aqui</a> para inicializar el stock.</p>
+	</div>
+
+	<form th:if="${!stock.isEmpty()}" method="post">
+		<table border="1" cellpadding="6">
+			<tr>
+				<th>Producto</th>
+				<th>Precio</th>
+				<th>Stock disponible (provisional)</th>
+				<th>Cantidad</th>
+				<th>Subtotal</th>
+			</tr>
+			<tr th:each="prod : ${stock}">
+				<td th:text="${prod.key}"></td>
+				<td th:text="${precios[prod.key]} + ' €'"></td>
+				<td th:text="${prod.value}"></td>
+				<td>
+					<input type="number" min="0"
+						th:name="'cant_' + ${prod.key}"
+						th:value="${carrito[prod.key] != null ? carrito[prod.key] : 0}">
+				</td>
+				<td th:text="${(carrito[prod.key] != null ? carrito[prod.key] : 0) * precios[prod.key]} + ' €'"></td>
+			</tr>
+		</table>
+
+		<p><strong>Importe provisional: <span th:text="${total} + ' €'"></span></strong></p>
+
+		<button type="submit" th:formaction="@{/actualizar}">Actualizar carrito</button>
+		<button type="submit" th:formaction="@{/comprar}">Finalizar compra</button>
+	</form>
+
+</body>
+</html>
